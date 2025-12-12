@@ -11,6 +11,28 @@
 #include "lexer.h"
 #include "utils.h"
 
+
+static bool write_entire_file(const char* path, const uint8_t* bytes, size_t size) {
+    FILE *f = fopen(path, "wb");
+    if(!f) {
+        fprintf(stderr, "ERROR Could not open `%s`: %s\n", path, strerror(errno));
+        return false;
+    }
+
+    while(size > 0) {
+        size_t n = fwrite(bytes, 1, size, f);
+        if(ferror(f)) {
+            fprintf(stderr, "ERROR Could not write into file `%s`: %s\n", path, strerror(errno));
+            fclose(f);
+            return false;
+        }
+        bytes += n;
+        size -= n;
+    }
+    fclose(f);
+    return true;
+}
+
 static char *read_entire_file(const char *path)
 {
     FILE *f = fopen(path, "rb");
@@ -88,7 +110,7 @@ int main(int argc, char *argv[])
 
                 int val = token.as.integer;
 
-                inst = (Movi << 0) | (reg << 4) | (val << 8);
+                inst = (Movi << 12) | (reg << 8) | (val << 0);
 
                 break;
             }
@@ -118,7 +140,7 @@ int main(int argc, char *argv[])
                     int reg1 = identifier_to_register(token.as.identifier);
                 expect_cond(reg1 >= 0, "Unexpected identifier for a register");
 
-                inst = (instruction << 0) | (reg << 4) | (reg1 << 8);
+                inst = (instruction << 12) | (reg << 8) | (reg1 << 4);
 
                 break;
             }
@@ -127,7 +149,6 @@ int main(int argc, char *argv[])
                 break;
             }
 
-            printf("%x\n", inst);
             da_reserve(&buffer, 2);
             memcpy(buffer.items + buffer.len, &inst, sizeof(inst));
             buffer.len += sizeof(inst);
@@ -141,6 +162,12 @@ int main(int argc, char *argv[])
             break;
         }
     }
+
+    const char *outfile = "../emulator/output.bin";
+
+    if (!write_entire_file(outfile, buffer.items, buffer.len)) return 1;
+    
+    printf("Successfully written %zu bytes to %s\n", buffer.len, outfile);
 
     free(src);
 

@@ -32,6 +32,15 @@ token_t tokenize(lexer_t *lexer)
 
     switch (lexer->source[lexer->pos])
     {
+    case ';':
+    {
+        while (lexer->source[lexer->pos] != '\n' && lexer->source[lexer->pos])
+        {
+            lexer->pos++;
+        }
+
+        return tokenize(lexer);
+    }
     case '0':
     case '1':
     case '2':

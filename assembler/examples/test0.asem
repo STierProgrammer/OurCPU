@@ -1,7 +1,6 @@
-movi r0 0b10000001
-movi r1 0b11111111
-movi ip 0b00000001
-not r1 r2
-movi r5 0b10010000
-xor r1 r5
-add r6 r2
+movi r1 200
+movi r2 5
+add r1 r2
+
+; This stops the program
+movi r0 69
