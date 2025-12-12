@@ -1,0 +1,31 @@
+ALU Opcode: OOOOAAAA BBBB0000 
+O - opcode
+A - reg1
+B - reg2
+
+movi: OOOOAAAA IIIIIIII
+O - opcode
+A - output register
+I - immediate 8 bit value
+
+Load/Store: OOOOAAAA BBBB0000
+A - address register
+B - input/output register
+
+Opcode number:
+0x0 - movi
+0x1 - jmp
+0x2 - jmpz
+0x3 - load
+0x4 - store
+0x5 - add
+0x6 - sub
+0x7 - mul
+0x8 - div
+0x9 - shr
+0xA - shl
+0xB - xor
+0xC - and
+0xD - or
+0xE - not
+0xF - copy (a = b)
