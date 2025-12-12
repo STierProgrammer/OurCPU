@@ -1,2 +1,2 @@
-OurCPU:
+# OurCPU:
 ![OurCPU](assets/image.png)
