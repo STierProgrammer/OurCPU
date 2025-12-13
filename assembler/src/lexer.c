@@ -14,6 +14,16 @@ lexer_t new_lexer(const char *source)
     return lexer;
 }
 
+token_t peek(lexer_t *lexer)
+{
+    size_t curr_pos = lexer->pos;
+    token_t token = tokenize(lexer);
+    
+    lexer->pos = curr_pos;
+    
+    return token;
+}
+
 token_t tokenize(lexer_t *lexer)
 {
     token_t token = {0};
@@ -27,7 +37,7 @@ token_t tokenize(lexer_t *lexer)
     {
         return (token_t){
             .type = Eof,
-            .as = {0}};
+        };
     }
 
     switch (lexer->source[lexer->pos])
@@ -40,6 +50,16 @@ token_t tokenize(lexer_t *lexer)
         }
 
         return tokenize(lexer);
+    }
+    case ':':
+    {
+        token = (token_t){
+            .type = Colon,
+        };
+
+        lexer->pos++;
+        
+        return token;
     }
     case '0':
     case '1':
@@ -115,7 +135,7 @@ token_t tokenize(lexer_t *lexer)
 
             token = (token_t){
                 .type = Identifier,
-                .as.identifier = str};
+                    .as.identifier = str};
 
             return token;
         }

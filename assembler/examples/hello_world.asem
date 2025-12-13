@@ -1,0 +1,21 @@
+movi r1 0xFF
+movi r0 104
+store r0 r1
+
+movi r0 101
+store r0 r1
+
+movi r0 108
+store r0 r1
+
+movi r0 108
+store r0 r1
+
+movi r0 111
+store r0 r1
+
+movi r0 10
+store r0 r1
+
+
+movi r0 69

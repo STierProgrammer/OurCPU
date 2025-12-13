@@ -8,6 +8,7 @@ typedef enum token_type_t
     Unparsable,
     Identifier,
     Int,
+    Colon,
     Eof
 } token_type_t;
 
@@ -30,4 +31,4 @@ typedef struct lexer_t
 
 lexer_t new_lexer(const char *source);
 token_t tokenize(lexer_t *lexer);
-
+token_t peek(lexer_t *lexer);

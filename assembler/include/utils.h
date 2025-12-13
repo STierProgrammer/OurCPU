@@ -36,6 +36,12 @@ typedef struct byte_buffer_t
     size_t len, cap;
 } byte_buffer_t;
 
+typedef struct label_backpatch_t
+{
+    string_view_t label;
+    size_t pos;
+} label_backpatch_t;
+
 typedef enum instruction_t
 {
     Movi,

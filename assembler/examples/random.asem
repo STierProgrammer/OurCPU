@@ -1,0 +1,14 @@
+movi r0 5
+movi r1 1
+movi r3 foo
+movi r4 end
+
+foo:
+    sub r0 r1
+    copyz r0 ip r4
+    copy ip r3
+
+end:
+
+; This stops the program
+movi r0 69
