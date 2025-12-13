@@ -1,6 +1,16 @@
-movi r1 200
-movi r2 5
-add r1 r2
+movi r1 1
+movi r2 2
+
+
+; loop:
+;     xor r1 r2
+;     xor r2 r1
+;     xor r1 r2
+;     
+;     add r2 r1
+; 
+;     copyz 
+;     loop
 
 ; This stops the program
 movi r0 69

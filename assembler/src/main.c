@@ -11,7 +11,6 @@
 #include "lexer.h"
 #include "utils.h"
 
-
 static bool write_entire_file(const char* path, const uint8_t* bytes, size_t size) {
     FILE *f = fopen(path, "wb");
     if(!f) {
@@ -112,6 +111,29 @@ int main(int argc, char *argv[])
 
                 inst = (Movi << 12) | (reg << 8) | (val << 0);
 
+                break;
+            }
+            case Copyz: {
+                token = tokenize(&lexer);
+                expect(token.type, Identifier, "Expects a register as the first operand")
+
+                int reg = identifier_to_register(token.as.identifier);
+                expect_cond(reg >= 0, "Unexpected identifier for a register");
+
+                token = tokenize(&lexer);
+                expect(token.type, Identifier, "Expects a register as the second operand")
+
+                int reg1 = identifier_to_register(token.as.identifier);
+                expect_cond(reg1 >= 0, "Unexpected identifier for a register");
+
+
+                token = tokenize(&lexer);
+                expect(token.type, Identifier, "Expects a register as the third operand")
+
+                int reg2 = identifier_to_register(token.as.identifier);
+                expect_cond(reg2 >= 0, "Unexpected identifier for a register");
+
+                inst = (instruction << 12) | (reg << 8) | (reg1 << 4) | (reg2 << 0);
                 break;
             }
             case Load:

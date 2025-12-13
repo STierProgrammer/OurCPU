@@ -8,6 +8,12 @@ O - opcode
 A - output register
 I - immediate 8 bit value
 
+copyz: OOOOAAAA BBBBCCCC
+O - opcode
+A - register to check
+B - dest
+C - src
+
 Load/Store: OOOOAAAA BBBB0000
 A - address register
 B - input/output register
@@ -29,3 +35,4 @@ Opcode number:
 0xB - or
 0xC - not
 0xD - copy (a = b)
+0xE - copyz 

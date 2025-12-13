@@ -52,6 +52,7 @@ typedef enum instruction_t
     Or,
     Not,
     Copy,
+    Copyz,
     InstsCount
 } instruction_t;
 
@@ -90,7 +91,8 @@ static const char *insts[] = {
     [And] = "and",
     [Or] = "or",
     [Not] = "not",
-    [Copy] = "copy"};
+    [Copy] = "copy",
+    [Copyz] = "copyz"};
 
 static const char *regs[] = {
     [R0] = "r0",

@@ -12,7 +12,7 @@ typedef struct emulator_t
 
 #define log_err(...) fprintf(stderr, "[%s: %d]: %s\n", __FILE__, __LINE__, __VA_ARGS__)
 
-static char *read_entire_file(const char *path, size_t* size)
+static char *read_entire_file(const char *path, size_t *size)
 {
     FILE *f = fopen(path, "rb");
     if (!f)
@@ -46,9 +46,9 @@ int main(void)
 {
 
     emulator_t emulator = {0};
-    
+
     size_t size = 0;
-    char* src = read_entire_file("./output.bin", &size);
+    char *src = read_entire_file("./output.bin", &size);
 
     memcpy(emulator.memory, src, size);
 
@@ -57,7 +57,7 @@ int main(void)
     uint8_t ip = 0;
     for (;;)
     {
-        uint16_t instruction = *(uint16_t*)(emulator.memory + ip);
+        uint16_t instruction = *(uint16_t *)(emulator.memory + ip);
         switch ((instruction >> 12) & 0xF)
         {
         case 0x0:
@@ -172,6 +172,20 @@ int main(void)
             int reg1_idx = (instruction >> 8) & 0xF;
             int reg2_idx = (instruction >> 4) & 0xF;
             emulator.registers[reg1_idx] = emulator.registers[reg2_idx];
+            break;
+        }
+
+        case 0xE:
+        {
+            int reg1_idx = (instruction >> 8) & 0xF;
+            int reg2_idx = (instruction >> 4) & 0xF;
+            int reg3_idx = (instruction >> 0) & 0xF;
+            
+            if (emulator.registers[reg1_idx] == 0)
+            {
+                emulator.registers[reg2_idx] = emulator.registers[reg3_idx];
+            }
+
             break;
         }
 
